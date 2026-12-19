@@ -15,7 +15,7 @@ export interface Project {
     fr: string[];
     en: string[];
   };
-  stack: string[];
+  stack: (string | Bilingual)[];
   githubUrl?: string;
   liveUrl?: string;
   privateNote?: Bilingual;
@@ -32,8 +32,7 @@ export interface Project {
 }
 
 /**
- * Catalogue unifié des projets réellement documentés (CV PDF + fichier HTML).
- * Facilement extensible : il suffit d'ajouter une entrée à ce tableau.
+ * Catalogue des projets documentés (CV et travaux académiques).
  */
 export const PROJECTS: Project[] = [
   {
@@ -41,29 +40,29 @@ export const PROJECTS: Project[] = [
     index: '01',
     featured: true,
     category: 'ai',
-    categoryLabel: { fr: 'IA & ERP', en: 'AI & ERP' },
+    categoryLabel: { fr: 'IA & Intégration ERP', en: 'AI & ERP Integration' },
     title: {
       fr: 'Agent IA pour Dolibarr',
       en: 'AI agent for Dolibarr',
     },
     summary: {
-      fr: 'Un agent conversationnel qui exécute des actions dans l’ERP/CRM Dolibarr à partir de requêtes en langage naturel.',
-      en: 'A conversational agent that performs actions in the Dolibarr ERP/CRM from natural language requests.',
+      fr: 'Interface d’orchestration en langage naturel exécutant des opérations métier dans l’ERP/CRM Dolibarr via son API REST.',
+      en: 'Natural-language orchestration layer executing business operations inside the Dolibarr ERP/CRM through its REST API.',
     },
     problem: {
-      fr: 'Simplifier l’accès aux opérations courantes de l’ERP/CRM Dolibarr sans obliger l’utilisateur à naviguer dans plusieurs écrans techniques.',
-      en: 'Simplify everyday operations inside the Dolibarr ERP/CRM without requiring users to navigate multiple technical screens.',
+      fr: 'Réduire la friction d’accès aux opérations courantes de Dolibarr en traduisant des requêtes textuelles métier en appels API structurés et contrôlés.',
+      en: 'Reduce operational friction in Dolibarr by translating plain-language business requests into structured, controlled REST API calls.',
     },
     features: {
       fr: [
-        'Compréhension des requêtes métier en langage naturel via OpenAI function-calling',
-        'Exécution structurée d’actions via l’API REST de Dolibarr',
-        'Backend léger et modulaire conçu avec Python et Flask',
+        'Traduction d’intentions métier en appels structurés par OpenAI function-calling',
+        'Exécution d’opérations directement via l’API REST de Dolibarr',
+        'Architecture backend modulaire implémentée sous Python et Flask',
       ],
       en: [
-        'Natural language business query understanding via OpenAI function-calling',
-        'Structured action execution through the Dolibarr REST API',
-        'Lightweight, modular backend built with Python and Flask',
+        'Intent-to-action mapping via OpenAI function-calling',
+        'Direct operation execution against the Dolibarr REST API',
+        'Modular backend service implemented in Python and Flask',
       ],
     },
     stack: ['Python', 'Flask', 'OpenAI function-calling', 'Dolibarr REST API'],
@@ -81,26 +80,26 @@ export const PROJECTS: Project[] = [
       en: 'E-Doctorat UAC',
     },
     summary: {
-      fr: 'Portail de l’École Doctorale Sciences Exactes et Appliquées : vitrine, dépôt des dossiers de thèse et espace d’administration.',
-      en: 'Portal of the Doctoral School of Exact and Applied Sciences: showcase site, thesis file submission and administration area.',
+      fr: 'Portail web de l’École Doctorale Sciences Exactes et Appliquées intégrant vitrine institutionnelle, dépôt de dossiers de thèse et console d’administration.',
+      en: 'Web portal for the Doctoral School of Exact and Applied Sciences combining public information, thesis submission and administrative management.',
     },
     problem: {
-      fr: 'Centraliser l’information académique et numériser le dépôt des dossiers de thèse au sein de l’École Doctorale.',
-      en: 'Centralize academic information and digitize thesis file submissions for the Doctoral School.',
+      fr: 'Centraliser la diffusion de l’information académique et dématérialiser le processus de dépôt et de suivi des dossiers de thèse.',
+      en: 'Centralize academic information and digitize thesis file submission and administrative review workflows.',
     },
     features: {
       fr: [
-        'Site vitrine clair pour les candidats et doctorants',
-        'Parcours dédié au dépôt des dossiers de thèse',
-        'Espace d’administration intégré et application déployée en ligne',
+        'Interface institutionnelle structurée pour candidats et doctorants',
+        'Parcours dédié au dépôt numérique des dossiers de thèse',
+        'Espace d’administration intégré et déploiement en production',
       ],
       en: [
-        'Clear showcase site for applicants and doctoral candidates',
-        'Dedicated thesis file submission workflow',
-        'Integrated administration area deployed live online',
+        'Structured institutional interface for applicants and PhD candidates',
+        'Dedicated digital thesis submission workflow',
+        'Integrated administration console deployed in production',
       ],
     },
-    stack: ['Web', 'Portail & Admin'],
+    stack: ['Web', { fr: 'Portail & Administration', en: 'Portal & Admin' }],
     liveUrl: 'https://ed-sea.vercel.app/',
     motif: 'doctoral',
   },
@@ -114,23 +113,23 @@ export const PROJECTS: Project[] = [
       en: 'M2J Orientation',
     },
     summary: {
-      fr: 'Site web d’aide à l’orientation des candidats au baccalauréat au Bénin, accessible en ligne.',
-      en: 'Online guidance platform helping baccalaureate candidates in Benin choose their academic path.',
+      fr: 'Plateforme web d’aide à l’orientation académique des candidats au baccalauréat au Bénin.',
+      en: 'Online academic guidance platform assisting baccalaureate candidates in Benin.',
     },
     problem: {
-      fr: 'Accompagner les nouveaux bacheliers au Bénin dans la compréhension des filières et le choix d’une orientation adaptée.',
-      en: 'Help high school graduates in Benin navigate university programs and choose an appropriate academic path.',
+      fr: 'Structurer l’information sur les filières afin d’accompagner les futurs bacheliers béninois dans leurs décisions d’orientation.',
+      en: 'Structure program information to support Beninese high school graduates in making informed academic decisions.',
     },
     features: {
       fr: [
-        'Interface web dédiée à l’aide à l’orientation académique',
-        'Application accessible publiquement en ligne',
-        'Pensée pour répondre à un besoin concret des étudiants béninois',
+        'Interface web dédiée à la consultation et à l’aide à l’orientation',
+        'Service accessible publiquement et hébergé sur PythonAnywhere',
+        'Conception orientée clarté pour un usage étudiant',
       ],
       en: [
-        'Web interface dedicated to academic guidance',
-        'Publicly accessible live web application',
-        'Built around a practical need for Beninese students',
+        'Web interface dedicated to academic program guidance',
+        'Publicly accessible service hosted on PythonAnywhere',
+        'Clarity-focused layout built for student usability',
       ],
     },
     stack: ['Web', 'PythonAnywhere'],
@@ -147,29 +146,29 @@ export const PROJECTS: Project[] = [
       en: 'iffen.fr',
     },
     summary: {
-      fr: 'Interface web d’un agent IA connecté à Dolibarr, réalisée pour un client du secteur des énergies renouvelables.',
-      en: 'Web interface of an AI agent connected to Dolibarr, built for a renewable energy client.',
+      fr: 'Interface web d’exploitation d’un agent IA connecté à Dolibarr, développée pour un client du secteur des énergies renouvelables.',
+      en: 'Web interface operating an AI agent connected to Dolibarr, developed for a renewable energy client.',
     },
     problem: {
-      fr: 'Offrir une interface web accessible aux équipes métier pour piloter un agent IA relié à leur instance Dolibarr.',
-      en: 'Provide an accessible web interface enabling business teams to interact with an AI agent linked to their Dolibarr instance.',
+      fr: 'Mettre à disposition des équipes métier une interface web fiable pour interagir au quotidien avec un agent IA relié à leur ERP Dolibarr.',
+      en: 'Deliver a reliable web interface enabling business teams to interact daily with an AI agent connected to their Dolibarr ERP.',
     },
     features: {
       fr: [
-        'Interface web pensée pour un usage opérationnel fluide',
-        'Connexion directe entre l’agent conversationnel et Dolibarr',
-        'Déploiement réalisé pour un client des énergies renouvelables',
+        'Interface web conçue pour l’exploitation opérationnelle continue',
+        'Interfaçage direct entre l’agent conversationnel et Dolibarr',
+        'Livrable réalisé dans un contexte client (énergies renouvelables)',
       ],
       en: [
-        'Web interface crafted for smooth operational workflows',
-        'Direct connection between the conversational agent and Dolibarr',
-        'Built for a renewable energy sector client',
+        'Web interface designed for ongoing operational use',
+        'Direct bridge between the conversational agent and Dolibarr',
+        'Delivered in a client engagement (renewable energy sector)',
       ],
     },
-    stack: ['Web', 'AI agent', 'Dolibarr'],
+    stack: ['Web', { fr: 'Agent IA', en: 'AI Agent' }, 'Dolibarr'],
     privateNote: {
-      fr: 'Projet client — lien privé.',
-      en: 'Client project — private deployment.',
+      fr: 'Déploiement client — accès restreint.',
+      en: 'Client deployment — restricted access.',
     },
     motif: 'energy',
   },
@@ -179,27 +178,27 @@ export const PROJECTS: Project[] = [
     category: 'ai',
     categoryLabel: { fr: 'Machine Learning', en: 'Machine Learning' },
     title: {
-      fr: 'Détection du diabète (ML)',
-      en: 'Diabetes Detection (ML)',
+      fr: 'Classification du diabète (ML)',
+      en: 'Diabetes Classification (ML)',
     },
     summary: {
-      fr: 'Modèle de classification basé sur 8 paramètres cliniques, entraîné sur un jeu de données Kaggle.',
-      en: 'Classification model built on 8 parameters and trained on a Kaggle dataset.',
+      fr: 'Modèle d’apprentissage supervisé exploitant 8 paramètres cliniques, entraîné et évalué sur un jeu de données Kaggle.',
+      en: 'Supervised learning model leveraging 8 clinical parameters, trained and evaluated on a Kaggle dataset.',
     },
     problem: {
-      fr: 'Explorer comment un modèle supervisé peut assister la classification binaire à partir d’indicateurs structurés.',
-      en: 'Explore how a supervised learning model can support binary classification using structured parameters.',
+      fr: 'Évaluer l’apport d’une classification binaire supervisée sur un jeu de variables structurées pour l’aide au dépistage.',
+      en: 'Assess supervised binary classification over structured input variables for screening support.',
     },
     features: {
       fr: [
-        'Modèle de classification exploitant 8 paramètres d’entrée',
-        'Entraînement et évaluation sur un dataset Kaggle',
-        'Approche expérimentale en Machine Learning appliqué',
+        'Pipeline de classification reposant sur 8 variables explicatives',
+        'Entraînement et validation sur un jeu de données Kaggle',
+        'Mise en pratique des fondamentaux de l’apprentissage supervisé',
       ],
       en: [
-        'Classification model leveraging 8 input parameters',
-        'Training and evaluation on a Kaggle dataset',
-        'Experimental approach in applied Machine Learning',
+        'Classification pipeline using 8 input features',
+        'Training and validation on a Kaggle benchmark dataset',
+        'Applied supervised learning methodology',
       ],
     },
     stack: ['Machine Learning', 'Kaggle'],
@@ -216,26 +215,26 @@ export const PROJECTS: Project[] = [
       en: 'Fingerprint Recognition System',
     },
     summary: {
-      fr: 'Interface développée en Java couplée à des algorithmes de traitement d’image scientifique sous MATLAB.',
-      en: 'Java interface paired with scientific image processing algorithms in MATLAB.',
+      fr: 'Application desktop Java couplée à une chaîne de traitement d’image et d’extraction de minuties sous MATLAB.',
+      en: 'Java desktop application coupled with an image processing and minutiae extraction pipeline in MATLAB.',
     },
     problem: {
-      fr: 'Automatiser le prétraitement, l’extraction de minuties et la correspondance biométrique d’empreintes digitales.',
-      en: 'Automate preprocessing, minutiae extraction and biometric matching for fingerprint images.',
+      fr: 'Automatiser le prétraitement, la caractérisation par minuties et la comparaison d’empreintes digitales.',
+      en: 'Automate preprocessing, minutiae characterization and biometric matching for fingerprint images.',
     },
     features: {
       fr: [
-        'Interface utilisateur desktop développée en Java',
+        'Interface graphique desktop développée en Java',
         'Filtrage d’image et extraction de minuties sous MATLAB',
-        'Module de correspondance biométrique',
+        'Module de comparaison et d’appariement biométrique',
       ],
       en: [
-        'Desktop user interface built in Java',
+        'Desktop graphical interface developed in Java',
         'Image filtering and minutiae extraction in MATLAB',
-        'Biometric matching pipeline',
+        'Biometric comparison and matching module',
       ],
     },
-    stack: ['Java', 'MATLAB', 'Traitement d’image'],
+    stack: ['Java', 'MATLAB', { fr: 'Traitement d’image', en: 'Image Processing' }],
     githubUrl: 'https://github.com/Solemntumult',
     motif: 'biometrics',
   },
@@ -245,27 +244,27 @@ export const PROJECTS: Project[] = [
     category: 'telecom',
     categoryLabel: { fr: 'Télécom & Optique', en: 'Telecom & Optics' },
     title: {
-      fr: 'Simulation de chaînes de transmission',
-      en: 'Transmission Chain Simulation',
+      fr: 'Modélisation de chaînes de transmission',
+      en: 'Transmission Chain Modeling',
     },
     summary: {
-      fr: 'Modulations AM/FM et numériques (BPSK, ASK, QPSK, 8PSK) sous Emona Datex ; chaînes optiques et architectures PON sous OptiSystem.',
-      en: 'AM/FM and digital modulations (BPSK, ASK, QPSK, 8PSK) on Emona Datex; optical chains and PON architectures in OptiSystem.',
+      fr: 'Étude des modulations analogiques (AM/FM) et numériques (ASK, BPSK, QPSK, 8PSK) sur banc Emona Datex ; simulation de liaisons optiques et PON sous OptiSystem.',
+      en: 'Analog (AM/FM) and digital (ASK, BPSK, QPSK, 8PSK) modulation lab work on Emona Datex; optical link and PON simulation in OptiSystem.',
     },
     problem: {
-      fr: 'Valider par simulation et travaux pratiques le comportement des modulations analogiques, numériques et des liaisons optiques PON.',
-      en: 'Validate analog, digital modulation schemes and PON optical link behavior through lab work and simulation.',
+      fr: 'Vérifier expérimentalement et en simulation le comportement des schémas de modulation et des topologies optiques passives PON.',
+      en: 'Validate modulation scheme behavior and passive optical network (PON) topologies through lab experiments and simulation.',
     },
     features: {
       fr: [
-        'Modulations AM / FM et numériques (BPSK, ASK, QPSK, 8PSK) sous Emona Datex',
+        'Mise en œuvre de modulations AM/FM et numériques (ASK, BPSK, QPSK, 8PSK) sous Emona Datex',
         'Simulation de chaînes de transmission optique sous OptiSystem',
-        'Étude des architectures de réseaux optiques passifs (PON)',
+        'Analyse d’architectures de réseaux optiques passifs (PON)',
       ],
       en: [
-        'AM / FM and digital modulations (BPSK, ASK, QPSK, 8PSK) with Emona Datex',
+        'Implementation of AM/FM and digital modulations (ASK, BPSK, QPSK, 8PSK) on Emona Datex',
         'Optical transmission chain simulation in OptiSystem',
-        'Study of passive optical network (PON) architectures',
+        'Analysis of passive optical network (PON) architectures',
       ],
     },
     stack: ['Emona Datex', 'OptiSystem', 'PON'],
@@ -281,23 +280,23 @@ export const PROJECTS: Project[] = [
       en: 'Better Choice',
     },
     summary: {
-      fr: 'Plateforme d’aide à l’orientation universitaire au Bénin.',
-      en: 'University guidance platform for students in Benin.',
+      fr: 'Application web d’aide à l’orientation universitaire au Bénin bâtie sur Django et MySQL.',
+      en: 'University guidance web application for students in Benin built with Django and MySQL.',
     },
     problem: {
-      fr: 'Faciliter la découverte des parcours universitaires et éclairer les choix d’orientation des étudiants au Bénin.',
-      en: 'Help students in Benin explore university tracks and make informed academic guidance choices.',
+      fr: 'Rendre lisibles et comparables les parcours universitaires afin d’éclairer le choix de filière des étudiants.',
+      en: 'Make university tracks structured and comparable to support student program selection.',
     },
     features: {
       fr: [
-        'Application web structurée autour de Django',
-        'Gestion relationnelle des filières et données sous MySQL',
-        'Interface orientée lisibilité et aide à la décision',
+        'Architecture web structurée autour du framework Django',
+        'Modélisation relationnelle des filières sous MySQL',
+        'Présentation orientée aide à la décision académique',
       ],
       en: [
-        'Structured web application powered by Django',
-        'Relational management of programs and data with MySQL',
-        'Interface focused on clarity and decision support',
+        'Structured web architecture built with Django',
+        'Relational data modeling of academic programs in MySQL',
+        'Layout oriented toward academic decision support',
       ],
     },
     stack: ['Django', 'MySQL'],
@@ -308,29 +307,29 @@ export const PROJECTS: Project[] = [
     id: 'pigs',
     index: '09',
     category: 'web',
-    categoryLabel: { fr: 'Gestion scolaire', en: 'School management' },
+    categoryLabel: { fr: 'Système d’information', en: 'Information system' },
     title: {
       fr: 'PIGS',
       en: 'PIGS',
     },
     summary: {
-      fr: 'Plateforme Intégrée de Gestion Scolaire.',
-      en: 'Integrated school management platform.',
+      fr: 'Plateforme Intégrée de Gestion Scolaire centralisant les opérations administratives et pédagogiques.',
+      en: 'Integrated school management platform centralizing administrative and academic operations.',
     },
     problem: {
-      fr: 'Unifier et fiabiliser les opérations administratives et pédagogiques d’un établissement scolaire dans un seul outil.',
-      en: 'Unify and secure school administrative and academic operations within a single platform.',
+      fr: 'Unifier et fiabiliser les données scolaires courantes au sein d’un outil unique structuré.',
+      en: 'Unify and secure everyday school records inside a single structured information system.',
     },
     features: {
       fr: [
-        'Architecture backend modulaire développée avec Django',
-        'Stockage relationnel structuré sous MySQL',
-        'Centralisation des données scolaires courantes',
+        'Backend modulaire développé sous Django',
+        'Persistance relationnelle structurée avec MySQL',
+        'Centralisation des données administratives et pédagogiques',
       ],
       en: [
-        'Modular backend architecture built with Django',
-        'Structured relational storage using MySQL',
-        'Centralization of everyday school records',
+        'Modular backend developed with Django',
+        'Structured relational persistence with MySQL',
+        'Centralization of administrative and academic records',
       ],
     },
     stack: ['Django', 'MySQL'],
@@ -347,26 +346,26 @@ export const PROJECTS: Project[] = [
       en: 'Activity Management Platform',
     },
     summary: {
-      fr: 'Application dédiée au suivi et à la gestion structurée d’activités.',
-      en: 'Application built for structured activity tracking and management.',
+      fr: 'Application web dédiée à la planification et au suivi structuré d’activités.',
+      en: 'Web application dedicated to structured activity planning and tracking.',
     },
     problem: {
-      fr: 'Centraliser le suivi des activités courantes dans une interface unique pour gagner en visibilité et en organisation.',
-      en: 'Centralize ongoing activity tracking in a single interface for clearer organization and visibility.',
+      fr: 'Centraliser le suivi des activités courantes dans une interface unique pour assurer traçabilité et organisation.',
+      en: 'Centralize ongoing activity tracking in a single interface to ensure organization and traceability.',
     },
     features: {
       fr: [
-        'Suivi centralisé des activités',
-        'Interface de gestion claire et organisée',
-        'Conception orientée usage quotidien',
+        'Suivi centralisé des activités en cours',
+        'Interface de gestion structurée',
+        'Conception adaptée à un usage opérationnel régulier',
       ],
       en: [
-        'Centralized activity tracking',
-        'Clear, organized management interface',
-        'Designed for everyday usability',
+        'Centralized tracking of ongoing activities',
+        'Structured management interface',
+        'Designed for regular operational usage',
       ],
     },
-    stack: ['Web', 'Gestion & Suivi'],
+    stack: ['Web', { fr: 'Suivi & Gestion', en: 'Tracking & Management' }],
     githubUrl: 'https://github.com/Solemntumult',
     motif: 'activities',
   },

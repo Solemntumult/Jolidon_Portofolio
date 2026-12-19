@@ -5,26 +5,26 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bg: #080B12;
-  --color-bg-alt: #101522;
-  --color-surface: #151C2B;
-  --color-ink: #F4F6FA;
-  --color-muted: #9BA7B8;
-  --color-accent: #4D8DFF;
-  --color-cyan-accent: #42D9E8;
+  --color-bg: #F8F9FC;
+  --color-bg-alt: #F1F4F9;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-accent: #1D4ED8;
+  --color-cyan-accent: #0E7490;
 }
 
 :root {
-  color-scheme: dark;
-  --bg: #080B12;
-  --bg-alt: #101522;
-  --surface: #151C2B;
-  --ink: #F4F6FA;
-  --muted: #9BA7B8;
-  --accent: #4D8DFF;
-  --cyan: #42D9E8;
-  --border: rgba(244, 246, 250, 0.08);
-  --border-strong: rgba(244, 246, 250, 0.16);
+  color-scheme: light;
+  --bg: #F8F9FC;
+  --bg-alt: #F1F4F9;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --accent: #1D4ED8;
+  --cyan: #0E7490;
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
 }
 
 html {
@@ -42,28 +42,28 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle engineering dot/line technical grid */
+/* Subtle engineering technical grid on light paper */
 .tech-grid {
   background-image:
-    linear-gradient(to right, rgba(244, 246, 250, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 246, 250, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .tech-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(77, 141, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(77, 141, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(29, 78, 216, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.065) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Subtle film/grain depth */
+/* Subtle paper texture depth */
 .noise-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  opacity: 0.024;
+  opacity: 0.012;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -97,28 +97,67 @@ body {
 
 /* Accessible focus outline */
 :focus-visible {
-  outline: 1.5px solid #4D8DFF;
+  outline: 1.5px solid #1D4ED8;
   outline-offset: 3px;
+}
+
+/* Subtle specular shimmer sweeping across display name letters */
+@keyframes nameShimmer {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+.name-shimmer {
+  background-image: linear-gradient(
+    105deg,
+    #0F172A 0%,
+    #0F172A 36%,
+    #1D4ED8 48%,
+    #0E7490 52%,
+    #60A5FA 55%,
+    #0F172A 64%,
+    #0F172A 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameShimmer 2.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.name-shimmer-fast {
+  animation-duration: 0.95s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .name-shimmer {
+    animation: none;
+    background-image: none;
+    color: #0F172A;
+  }
 }
 
-/* Subtle dark scrollbar */
+/* Subtle light scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #080B12;
+  background: #F1F4F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(155, 167, 184, 0.24);
+  background: rgba(15, 23, 42, 0.2);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(77, 141, 255, 0.48);
+  background: rgba(29, 78, 216, 0.45);
 }

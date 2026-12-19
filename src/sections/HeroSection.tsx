@@ -15,38 +15,35 @@ export function HeroSection({ lang }: HeroSectionProps) {
   return (
     <section
       id="accueil"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-26 pb-12 sm:pt-30"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#F8F9FC] pt-26 pb-12 sm:pt-30"
     >
-      {/* Subtle engineering grid + ambient network canvas */}
-      <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0 opacity-65" />
+      {/* Subtle architectural grid + ambient optical graph canvas */}
+      <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0 opacity-80" />
       <NeuralGridCanvas />
 
-      {/* Restrained directional glow */}
+      {/* Restrained light directional wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[520px] rounded-full bg-[#4D8DFF]/[0.08] blur-[110px]"
+        className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[520px] rounded-full bg-[#1D4ED8]/[0.05] blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[360px] w-[420px] rounded-full bg-[#42D9E8]/[0.06] blur-[110px]"
+        className="pointer-events-none absolute right-0 bottom-0 h-[360px] w-[420px] rounded-full bg-[#0E7490]/[0.045] blur-[120px]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left copy column */}
           <div className="lg:col-span-7">
-            {/* Status pill */}
+            {/* Status indicator */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0.01, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_OUT }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#4D8DFF]/28 bg-[#101522]/85 px-3.5 py-1.5 backdrop-blur-sm"
+              transition={{ duration: 0.4, ease: EASE_OUT }}
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-slate-900/12 bg-white px-3.5 py-1.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#42D9E8] opacity-65" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#42D9E8]" />
-              </span>
-              <span className="font-mono text-[11px] text-[#F4F6FA]/90">
+              <span className="h-2 w-2 rounded-full bg-[#0E7490]" />
+              <span className="font-mono text-[11px] font-medium text-[#334155]">
                 {hero.status[lang]}
               </span>
             </motion.div>
@@ -56,13 +53,13 @@ export function HeroSection({ lang }: HeroSectionProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
-              className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-[#42D9E8]"
+              className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#1D4ED8]"
             >
               {hero.role[lang]}
             </motion.p>
 
             {/* Headline */}
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.15rem,4.9vw,3.95rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#F4F6FA]">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.4vw,3.65rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-[#0F172A]">
               {hero.headline[lang].map((line, i) => (
                 <span key={`${lang}-${i}`} className="block overflow-hidden pb-0.5">
                   <motion.span
@@ -71,7 +68,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                     transition={{ duration: 0.72, delay: 0.14 + i * 0.08, ease: EASE_OUT }}
                     className={`block ${
                       i === 1
-                        ? 'bg-gradient-to-r from-[#4D8DFF] to-[#42D9E8] bg-clip-text text-transparent'
+                        ? 'bg-gradient-to-r from-[#1D4ED8] to-[#0E7490] bg-clip-text text-transparent'
                         : ''
                     }`}
                   >
@@ -88,10 +85,10 @@ export function HeroSection({ lang }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.4, ease: EASE_OUT }}
               className="mt-6 max-w-xl space-y-2.5"
             >
-              <p className="font-[family-name:var(--font-display)] text-lg font-medium text-[#F4F6FA]/95 sm:text-xl">
+              <p className="font-[family-name:var(--font-display)] text-lg font-medium text-[#0F172A] sm:text-xl">
                 {hero.accentLine[lang]}
               </p>
-              <p className="text-[15px] leading-relaxed text-[#9BA7B8]">
+              <p className="text-[15px] leading-relaxed text-[#475569]">
                 {hero.description[lang]}
               </p>
             </motion.div>
@@ -105,7 +102,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
             >
               <a
                 href="#projets"
-                className="group inline-flex items-center gap-2.5 rounded-xl bg-[#4D8DFF] px-6 py-3 text-sm font-medium text-[#080B12] transition-all duration-250 hover:bg-[#669EFF] hover:shadow-[0_0_28px_rgba(77,141,255,0.35)]"
+                className="group inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-6 py-3 text-sm font-medium text-white shadow-[0_6px_20px_rgba(15,23,42,0.14)] transition-all duration-250 hover:bg-[#1D4ED8]"
               >
                 <span>{hero.primaryCta[lang]}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-0.5" />
@@ -113,10 +110,10 @@ export function HeroSection({ lang }: HeroSectionProps) {
 
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 rounded-xl border border-white/[0.14] bg-[#101522]/80 px-6 py-3 text-sm font-medium text-[#F4F6FA] backdrop-blur-sm transition-all duration-250 hover:border-[#42D9E8]/55 hover:bg-[#151C2B]"
+                className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-900/15 bg-white px-6 py-3 text-sm font-medium text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-250 hover:border-[#1D4ED8]/50 hover:text-[#1D4ED8]"
               >
                 <span>{hero.secondaryCta[lang]}</span>
-                <ArrowUpRight className="h-4 w-4 text-[#42D9E8] transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-[#1D4ED8] transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </motion.div>
 
@@ -125,14 +122,14 @@ export function HeroSection({ lang }: HeroSectionProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.64, ease: EASE_OUT }}
-              className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/[0.08] pt-6"
+              className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-900/10 pt-6"
             >
               {hero.stats.map((stat) => (
                 <div key={stat.label.fr}>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9BA7B8]">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#64748B]">
                     {stat.label[lang]}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-[#F4F6FA] sm:text-sm">
+                  <p className="mt-1 text-xs font-semibold text-[#0F172A] sm:text-sm">
                     {typeof stat.value === 'string' ? stat.value : stat.value[lang]}
                   </p>
                 </div>
@@ -140,7 +137,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
             </motion.div>
           </div>
 
-          {/* Right symbolic Chess Pawn centerpiece */}
+          {/* Right symbolic engineering blueprint centerpiece */}
           <div className="lg:col-span-5">
             <ChessHeroVisual />
           </div>
@@ -155,7 +152,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
         >
           <a
             href="#apropos"
-            className="group inline-flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA7B8] transition-colors hover:text-[#42D9E8]"
+            className="group inline-flex flex-col items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#64748B] transition-colors hover:text-[#1D4ED8]"
           >
             <span>{hero.scrollCue[lang]}</span>
             <motion.span

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 /**
- * Discreet desktop-only cursor follower ring.
+ * Discreet desktop-only cursor follower ring adapted for the light theme.
  * Never rendered on touch devices or when prefers-reduced-motion is enabled.
  */
 export function CustomCursor() {
@@ -55,13 +55,13 @@ export function CustomCursor() {
       style={{ x: smoothX, y: smoothY }}
       animate={{
         opacity: visible ? 1 : 0,
-        scale: hoveringInteractive ? 1.65 : 1,
+        scale: hoveringInteractive ? 1.55 : 1,
         borderColor: hoveringInteractive
-          ? 'rgba(66, 217, 232, 0.72)'
-          : 'rgba(77, 141, 255, 0.36)',
+          ? 'rgba(29, 78, 216, 0.52)'
+          : 'rgba(15, 23, 42, 0.18)',
       }}
       transition={{ duration: 0.22 }}
-      className="pointer-events-none fixed top-0 left-0 z-[90] h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border"
+      className="pointer-events-none fixed top-0 left-0 z-[90] h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border"
     />
   );
 }

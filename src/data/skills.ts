@@ -1,7 +1,7 @@
 import type { Bilingual } from './profile';
 
 export interface SkillItem {
-  name: string;
+  name: string | Bilingual;
   description: Bilingual;
 }
 
@@ -14,49 +14,48 @@ export interface SkillCategory {
 }
 
 /**
- * Compétences unifiées (CV PDF + fichier HTML).
- * Aucun pourcentage artificiel.
+ * Compétences techniques mobilisées en formation, travaux pratiques et projets.
  */
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'telecom',
     icon: 'network',
-    title: { fr: 'Réseaux & Télécommunications', en: 'Networks & Telecom' },
-    subtitle: { fr: 'Fibre optique, PON & simulation', en: 'Optical fibre, PON & simulation' },
+    title: { fr: 'Réseaux & Télécommunications', en: 'Networks & Telecommunications' },
+    subtitle: { fr: 'Fibre optique, PON & transmission', en: 'Optical fibre, PON & transmission' },
     items: [
       {
         name: 'GPON / FTTH',
         description: {
-          fr: 'Dimensionnement et architectures PON (APON, BPON, GPON).',
-          en: 'Dimensioning and PON network architectures (APON, BPON, GPON).',
+          fr: 'Étude, dimensionnement et architectures PON (APON, BPON, GPON).',
+          en: 'Design, dimensioning and PON architectures (APON, BPON, GPON).',
         },
       },
       {
         name: 'OptiSystem',
         description: {
-          fr: 'Simulation de chaînes optiques et réseaux FTTH / GPON.',
-          en: 'Simulation of optical chains and FTTH / GPON networks.',
+          fr: 'Simulation de chaînes optiques et de réseaux d’accès FTTH / GPON.',
+          en: 'Simulation of optical links and FTTH / GPON access networks.',
         },
       },
       {
         name: 'OTDR & VFL',
         description: {
-          fr: 'Localisation de défauts, bilan de liaison et repérage de fuites.',
-          en: 'Fault localization, link budget and visual leak detection.',
+          fr: 'Réflectométrie optique, bilan de liaison au wattmètre et localisation de défauts.',
+          en: 'Optical reflectometry, power meter link budgets and fault localization.',
         },
       },
       {
-        name: 'Épissurage par fusion',
+        name: { fr: 'Épissurage par fusion', en: 'Fusion splicing' },
         description: {
-          fr: 'Dénudage, clivage, soudure et évaluation des pertes.',
-          en: 'Stripping, cleaving, fusion splicing and loss evaluation.',
+          fr: 'Dénudage, clivage, soudure et contrôle des pertes d’épissure.',
+          en: 'Stripping, cleaving, fusion splicing and splice loss evaluation.',
         },
       },
       {
         name: 'Emona Datex',
         description: {
-          fr: 'Modulations AM / FM et numériques (ASK, BPSK, QPSK, 8PSK).',
-          en: 'AM / FM and digital modulations (ASK, BPSK, QPSK, 8PSK).',
+          fr: 'Modulations analogiques (AM/FM) et numériques (ASK, BPSK, QPSK, 8PSK).',
+          en: 'Analog (AM/FM) and digital modulations (ASK, BPSK, QPSK, 8PSK).',
         },
       },
     ],
@@ -64,35 +63,35 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'dev',
     icon: 'code',
-    title: { fr: 'Développement logiciel & Web', en: 'Software & Web Development' },
+    title: { fr: 'Génie logiciel & Web', en: 'Software & Web Engineering' },
     subtitle: { fr: 'Langages, frameworks & API', en: 'Languages, frameworks & APIs' },
     items: [
       {
         name: 'Python · Django · Flask',
         description: {
-          fr: 'Applications web complètes, micro-services et scripts.',
-          en: 'Full web applications, microservices and scripting.',
+          fr: 'Applications web complètes, services backend légers et automatisation.',
+          en: 'Full web applications, lightweight backend services and automation.',
         },
       },
       {
         name: 'React · HTML / CSS',
         description: {
-          fr: 'Interfaces web modernes, réactives et structurées.',
-          en: 'Modern, responsive and structured web interfaces.',
+          fr: 'Interfaces web structurées, maintenables et adaptatives.',
+          en: 'Structured, maintainable and responsive web interfaces.',
         },
       },
       {
         name: 'C / C++ · Java · PHP',
         description: {
-          fr: 'Programmation logicielle, interfaces desktop et développement web.',
-          en: 'Software programming, desktop interfaces and web engineering.',
+          fr: 'Programmation impérative et objet, interfaces desktop et développement web.',
+          en: 'Systems and object-oriented programming, desktop interfaces and web apps.',
         },
       },
       {
-        name: 'REST API',
+        name: 'API REST',
         description: {
-          fr: 'Intégration d’écosystèmes tiers dont l’API Dolibarr.',
-          en: 'Integration of external ecosystems including Dolibarr API.',
+          fr: 'Consommation et intégration d’API métier (dont Dolibarr ERP/CRM).',
+          en: 'Integration of business APIs (including Dolibarr ERP/CRM).',
         },
       },
     ],
@@ -104,10 +103,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: { fr: 'Agents IA, ML & biométrie', en: 'AI agents, ML & biometrics' },
     items: [
       {
-        name: 'Agents IA (OpenAI)',
+        name: { fr: 'Agents IA (OpenAI)', en: 'AI Agents (OpenAI)' },
         description: {
-          fr: 'Function-calling et automatisation d’actions métier.',
-          en: 'Function-calling and business workflow automation.',
+          fr: 'Function-calling et exécution d’actions structurées sur systèmes tiers.',
+          en: 'Function-calling and structured action execution on external systems.',
         },
       },
       {
@@ -118,7 +117,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         },
       },
       {
-        name: 'Traitement d’image',
+        name: { fr: 'Traitement d’image', en: 'Image processing' },
         description: {
           fr: 'Filtrage et extraction de minuties biométriques sous MATLAB.',
           en: 'Image filtering and biometric minutiae extraction in MATLAB.',
@@ -135,8 +134,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: 'SQL & MySQL',
         description: {
-          fr: 'Conception de schémas et persistance pour applications Django et web.',
-          en: 'Schema design and persistence for Django and web applications.',
+          fr: 'Conception de schémas relationnels et persistance pour applications web.',
+          en: 'Relational schema design and persistence for web applications.',
         },
       },
     ],
@@ -144,28 +143,28 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'tools',
     icon: 'wrench',
-    title: { fr: 'Outils & Simulation', en: 'Tools & Simulation' },
-    subtitle: { fr: 'Ingénierie, réseau & rédaction', en: 'Engineering, networking & writing' },
+    title: { fr: 'Outils d’ingénierie', en: 'Engineering Tools' },
+    subtitle: { fr: 'Simulation, réseau & documentation', en: 'Simulation, networking & documentation' },
     items: [
       {
         name: 'MATLAB & Simulink',
         description: {
-          fr: 'Calcul scientifique et modélisation (certifié Onramp 100 %).',
-          en: 'Scientific computing and modeling (Onramp certified 100%).',
+          fr: 'Calcul scientifique et modélisation système (certifié Onramp).',
+          en: 'Scientific computing and system modeling (Onramp certified).',
         },
       },
       {
         name: 'Cisco Packet Tracer',
         description: {
-          fr: 'Simulation et test d’architectures réseaux.',
-          en: 'Network architecture simulation and testing.',
+          fr: 'Simulation et validation de topologies réseaux.',
+          en: 'Network topology simulation and validation.',
         },
       },
       {
         name: 'LaTeX',
         description: {
-          fr: 'Rédaction structurée de rapports et mémoires scientifiques.',
-          en: 'Structured authoring of technical reports and theses.',
+          fr: 'Rédaction technique de rapports d’ingénierie et mémoires.',
+          en: 'Technical authoring of engineering reports and theses.',
         },
       },
     ],

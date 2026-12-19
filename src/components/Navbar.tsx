@@ -41,7 +41,7 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/[0.08] bg-[#080B12]/84 backdrop-blur-md'
+            ? 'border-b border-slate-900/[0.08] bg-[#F8F9FC]/90 backdrop-blur-md shadow-[0_1px_12px_rgba(15,23,42,0.04)]'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -49,14 +49,11 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
           {/* Brand */}
           <a
             href="#accueil"
-            className="group flex items-center gap-3 text-[#F4F6FA]"
+            className="group flex items-center gap-3 text-[#0F172A]"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#4D8DFF]/35 bg-[#101522] font-mono text-xs font-medium text-[#F4F6FA] transition-colors group-hover:border-[#42D9E8]/70">
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" aria-hidden="true">
-                <circle cx="12" cy="7" r="3" fill="#F4F6FA" />
-                <path d="M9 11.5h6l1.2 6H18v2.5H6v-2.5h1.8l1.2-6Z" fill="#F4F6FA" />
-                <circle cx="12" cy="7" r="1.1" fill="#42D9E8" />
-              </svg>
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/15 bg-white font-mono text-xs font-semibold tracking-tight text-[#0F172A] shadow-xs transition-colors group-hover:border-[#1D4ED8]/50 group-hover:text-[#1D4ED8]">
+              {PROFILE.initials}
+              <span className="absolute right-1.5 bottom-1.5 left-1.5 h-[2px] rounded-full bg-[#1D4ED8]" />
             </span>
             <span className="font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em]">
               {PROFILE.name}
@@ -66,7 +63,7 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
           {/* Desktop nav */}
           <nav
             aria-label="Navigation principale"
-            className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-[#101522]/75 px-2 py-1.5 backdrop-blur-md md:flex"
+            className="hidden items-center gap-1 rounded-full border border-slate-900/[0.09] bg-white/85 px-2 py-1.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] backdrop-blur-md md:flex"
           >
             {PROFILE.nav.map((item) => {
               const isActive = activeSection === item.id;
@@ -74,17 +71,17 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive
-                      ? 'text-[#F4F6FA]'
-                      : 'text-[#9BA7B8] hover:text-[#F4F6FA]'
+                      ? 'text-[#1D4ED8]'
+                      : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="active-nav-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full border border-[#4D8DFF]/35 bg-[#4D8DFF]/12"
+                      className="absolute inset-0 rounded-full border border-[#1D4ED8]/20 bg-[#1D4ED8]/[0.07]"
                     />
                   )}
                   <span className="relative z-10">{item.label[lang]}</span>
@@ -99,11 +96,11 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
               type="button"
               onClick={onToggleLang}
               aria-label="Changer de langue / Switch language"
-              className="flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#101522]/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9BA7B8] transition-colors hover:border-[#4D8DFF]/50 hover:text-[#F4F6FA]"
+              className="flex cursor-pointer items-center gap-1 rounded-full border border-slate-900/12 bg-white/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#475569] shadow-xs transition-colors hover:border-[#1D4ED8]/45 hover:text-[#0F172A]"
             >
-              <span className={lang === 'fr' ? 'text-[#42D9E8] font-medium' : ''}>FR</span>
-              <span className="text-white/20">/</span>
-              <span className={lang === 'en' ? 'text-[#42D9E8] font-medium' : ''}>EN</span>
+              <span className={lang === 'fr' ? 'font-semibold text-[#1D4ED8]' : ''}>FR</span>
+              <span className="text-slate-300">/</span>
+              <span className={lang === 'en' ? 'font-semibold text-[#1D4ED8]' : ''}>EN</span>
             </button>
 
             <button
@@ -111,7 +108,7 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#101522]/90 text-[#F4F6FA] md:hidden"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-900/12 bg-white text-[#0F172A] shadow-xs md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -121,7 +118,7 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
         {/* Hairline scroll progress */}
         <motion.div
           style={{ scaleX }}
-          className="h-[1.5px] origin-left bg-gradient-to-r from-[#4D8DFF] to-[#42D9E8]"
+          className="h-[2px] origin-left bg-gradient-to-r from-[#1D4ED8] to-[#0E7490]"
         />
       </header>
 
@@ -133,9 +130,9 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: EASE_OUT }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#080B12]/97 px-6 pt-28 pb-10 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#F8F9FC]/98 px-6 pt-28 pb-10 backdrop-blur-xl md:hidden"
           >
-            <nav className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <nav className="flex flex-col divide-y divide-slate-900/[0.08] border-y border-slate-900/[0.08]">
               {PROFILE.nav.map((item, idx) => (
                 <motion.a
                   key={item.id}
@@ -146,10 +143,10 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
                   transition={{ delay: 0.04 * idx }}
                   className="flex items-center justify-between py-4.5"
                 >
-                  <span className="font-[family-name:var(--font-display)] text-2xl font-medium text-[#F4F6FA]">
+                  <span className="font-[family-name:var(--font-display)] text-2xl font-medium text-[#0F172A]">
                     {item.label[lang]}
                   </span>
-                  <span className="font-mono text-xs text-[#4D8DFF]">
+                  <span className="font-mono text-xs text-[#1D4ED8]">
                     0{idx + 1}
                   </span>
                 </motion.a>
@@ -157,12 +154,12 @@ export function Navbar({ lang, onToggleLang, activeSection }: NavbarProps) {
             </nav>
 
             <div className="space-y-1.5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9BA7B8]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#475569]">
                 {PROFILE.location[lang]}
               </p>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="text-sm font-medium text-[#42D9E8]"
+                className="text-sm font-medium text-[#1D4ED8]"
               >
                 {PROFILE.email}
               </a>
